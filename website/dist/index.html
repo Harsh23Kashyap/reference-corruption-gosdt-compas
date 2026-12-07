@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Where a guessed lower bound starts to cost: GOSDT with a corrupted reference</title>
+  <meta name="description" content="An independent study of lower-bound guessing in GOSDT on COMPAS: a root-bound rule against the objective lost when the reference labels are corrupted on purpose.">
+  <script type="module" crossorigin src="/reference-corruption-gosdt-compas/assets/main-pXr_ZJin.js"></script>
+  <link rel="stylesheet" crossorigin href="/reference-corruption-gosdt-compas/assets/main-C1mqALll.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Root-bound crossing</p>
+    <p class="masthead-ref">An independent study of <a href="https://arxiv.org/abs/2112.00798">McTavish et al., AAAI 2022</a></p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="question">
+      <div class="first-lead">
+        <h1 id="question">On COMPAS, how much reference error can GOSDT's lower-bound guess absorb before the tree gets worse?</h1>
+        <h2 class="label-heading">Corrupted reference labels, 5 folds by 8 doses</h2>
+        <p class="claim" data-claim="C1">Below the crossing, where the corrupted reference's root bound stays under the no-guess optimum, the guessed tree tied the control in 15 of 15 cells (rate 1.00, 95 percent interval 0.78 to 1.00).</p>
+        <p class="claim" data-claim="C2">Above the crossing, where the root bound passes the optimum by more than 0.005, the guessed tree lost objective in 21 of 23 cells (rate 0.913, 95 percent interval 0.72 to 0.99).</p>
+        <h2 class="label-heading">Control: no lower-bound guess, same 5 folds</h2>
+        <p class="claim" data-claim="C12">All 5 control fits converged, with mean training accuracy 0.6897 and mean test accuracy 0.6745.</p>
+        <p class="first-action"><a class="action" id="open-saved" href="#ledger">Open the saved run line in the ledger</a></p>
+      </div>
+      <section class="saved" aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved run line</h2>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved results (data.json) could not be loaded, so the saved run line, the crossing chart and the run ledger are not shown. The text on this page does not depend on that file.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="saved-line"></div>
+      </section>
+    </section>
+
+    <section class="paper" aria-labelledby="paper-title">
+      <h2 id="paper-title">The paper: three guesses from a reference model</h2>
+      <p>The paper speeds up GOSDT, a search for the sparse tree with the lowest training error plus λ per leaf, with three guesses from a boosted reference ensemble. One is a lower bound that lets the search stop early. The authors state that their guarantees help only when the reference is strong.</p>
+      <h3 id="repro-title">Reproduced at dose 0: the paper's GOSDT+th+lb arm on COMPAS</h3>
+      <p class="claim" data-claim="C10">With the uncorrupted reference, the guessed tree tied the control in 5 of 5 folds, against a target of at least 4.</p>
+      <p class="claim" data-claim="C11">At dose 0, mean training accuracy was 0.6890 and mean test accuracy 0.6745 over 5 folds, against 0.688 and 0.681 in Table 6 of the paper.</p>
+    </section>
+
+    <section class="extension" aria-labelledby="ext-title">
+      <h2 id="ext-title">Extended and measured: a weaker reference, one root comparison</h2>
+      <p>We flipped a share of the correct reference labels and asked whether one comparison at the root predicts the loss.</p>
+      <h3 id="chart-title">Root bound against objective lost, 40 corrupted-reference cells</h3>
+      <div id="chart-block" hidden>
+        <figure class="chart-figure">
+          <div class="scroll-region" role="region" aria-label="Crossing chart, scrolls sideways on narrow screens" tabindex="0" data-scroll-hint="Scroll sideways for the rest of the chart">
+            <div id="chart"></div>
+          </div>
+          <figcaption>
+            <p>One mark per fold and dose, on signed log axes. Stripes mark the band past the crossing and the tie band.</p>
+            <ul class="legend" id="legend"></ul>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="claim" data-claim="C4">The root comparison predicted the result in 36 of 38 classified cells, and both misses came at dose 0.02, the lowest dose past the band.</p>
+    </section>
+
+    <section class="ledger" id="ledger" aria-labelledby="ledger-title" tabindex="-1">
+      <h2 id="ledger-title">The application: one fold and one dose at a time</h2>
+      <p>Pick a run to compare it with its fold's control and export it.</p>
+      <div id="app" hidden>
+        <div class="ledger-grid">
+          <div class="ledger-left">
+            <div class="folds" role="group" aria-label="Fold" id="folds"></div>
+            <div class="scroll-region" role="region" aria-label="Run lines for the chosen fold" tabindex="0">
+              <table class="runs" id="runs"></table>
+            </div>
+          </div>
+          <div class="evidence" id="evidence">
+            <h3 id="case-title"></h3>
+            <p id="verdict" aria-live="polite"></p>
+            <div id="compare"></div>
+            <div class="case-actions">
+              <button type="button" id="play">Play doses</button>
+              <p id="playstate">Stopped</p>
+              <button type="button" id="export">Export this case</button>
+            </div>
+            <p class="motion-note" id="motion-note" hidden>Playback is off because your system asks for reduced motion. The dose buttons step through the same runs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">Details</h2>
+      <details id="d-app">
+        <summary>Application details</summary>
+        <h3>How the run ledger works</h3>
+        <p>The fold buttons choose one of the 5 folds. Each dose button selects one run of that fold, and the evidence panel then shows the rule's prediction, the observed result and the guessed tree beside the control tree. Play doses steps through the fold's 8 doses once and stops. It pauses when the tab is hidden. Your last choice is kept in this browser's local storage when storage is available.</p>
+        <p>Export this case downloads one JSON file with the package version, the data file's sha256, the claim ids the cell bears on, the cell, its control and the rule's reading. From the repository root, <code>python3 website/tools/check_export.py &lt;file&gt;</code> accepts the file only if it matches the bundled data and the class re-derives from the integer counts.</p>
+      </details>
+      <details id="d-ext">
+        <summary>Extension details</summary>
+        <h3>Protocol of the corrupted-reference extension</h3>
+        <p class="claim" data-claim="C7">The cohort is 5 folds of one 5-fold split of COMPAS (6907 rows), each fit at 8 doses of reference corruption from 0 to 0.3, for 40 cells.</p>
+        <p class="claim" data-claim="C9">A tie means the two objectives differ by at most 0.001, one leaf's penalty or about 5.5 training errors.</p>
+        <p>At dose p we flip that share of the reference labels that were correct. The corruption is nested: each fold uses one random order of its correct reference labels, so a larger dose flips every label a smaller dose flipped, plus more. Each fold has one control fit without the guess. The rule looks only at the root: if the corrupted reference's root bound stays under the control's optimum, the guess should cost nothing. Once it passes the optimum by more than the band, the search may stop at a worse tree.</p>
+        <p>The protocol, its code and the lockfile were sealed before the evaluation folds ran. This study chose the tie margin and the band width, and widened the dose grid after a development fold showed the largest doses collapsing the tree. That change was logged before the seal.</p>
+        <h3>Outcome of the extension by the protocol's rule</h3>
+        <p class="claim" data-claim="C3">By the protocol's rule this is outcome A: both rates reach 0.90, with 15 below and 23 above cells against a precision floor of 8 on each side.</p>
+        <p class="claim" data-claim="C5">2 cells fell inside the 0.005 band and are left out of both rates.</p>
+        <p class="claim" data-claim="C6">2 of 23 above cells tie (0.087), under the more than 0.10 that outcome C needs, so one more tie would have met it.</p>
+        <h3>Large doses: 0.1 and 0.3</h3>
+        <p class="claim" data-claim="C13">At dose 0.1 the tree had 2 leaves in 5 of 5 folds, and at dose 0.3 it was the root alone in 5 of 5 folds, with training accuracy 0.535 to 0.541.</p>
+        <h3>Below the crossing: ties that are not always the control's tree</h3>
+        <p class="claim" data-claim="C22">Below the crossing, 6 of 15 tied cells hold a tree that differs from the control by 6 or 12 training errors, inside the 0.001 margin.</p>
+        <p class="claim" data-claim="C16">Counting only exact equality of objective as a tie, which the protocol does not do, 9 of 15 below cells tie.</p>
+        <h3>Theorem 4.3 bound and solver status, 40 dosed fits</h3>
+        <p class="claim" data-claim="C14">The Theorem 4.3 bound held in 40 of 40 cells.</p>
+        <p class="claim" data-claim="C15">3 of 40 dosed fits stopped with the gosdt warning that the result may not be optimal, and all 3 are below cells that tied.</p>
+      </details>
+      <details id="d-repro">
+        <summary>Reproduction details</summary>
+        <h3>What the paper set out to do</h3>
+        <p>McTavish, Zhong, Achermann, Karimalis, Chen, Rudin and Seltzer set out to make the search for optimal sparse decision trees fast enough for real datasets. On several of the paper's datasets the search without guesses runs out of time.</p>
+        <h3>How the lower-bound guess works</h3>
+        <p>For a subproblem, the guessed lower bound counts the training rows in it that the reference model gets wrong, divides by the full training size, and adds λ. Once a subtree's objective reaches that bound, the search treats the subproblem as solved and stops looking. Theorem 4.3 bounds how far the returned tree's objective can sit above the reference model's own loss.</p>
+        <h3>Reproduction setup at dose 0</h3>
+        <p>We ran gosdt from PyPI, not the code of the paper's own runs, and the paper's fold seed is not stated on the pages we read, so no fold of ours matches a printed fold. The hardware and the time limit per fit differ too. The data file is the COMPAS copy bundled with the authors' code. The ordering the paper reports holds here, and we read the lower test accuracy as a difference in setup.</p>
+      </details>
+      <details id="methods">
+        <summary>Methods and limits</summary>
+        <h3>Setup shared by the reproduction and the extension</h3>
+        <p class="claim" data-claim="C8">The setup is GOSDT 1.0.4 with threshold guessing held fixed, λ = 0.001, depth limit 5, and reference labels from gradient boosting with 20 trees of depth 3.</p>
+        <h3>Limits of the extension</h3>
+        <p class="claim" data-claim="C19">The gap-rate interval reaches down to 0.72, so 5 folds do not rule out a true gap rate under 0.90.</p>
+        <p class="claim" data-claim="C20">The corruption is synthetic, random flips of reference labels that were correct, on one dataset with one λ, one depth limit and one reference model.</p>
+        <p class="claim" data-claim="C21">Natural weak references, the Corollary 4.3.1 audit, other depth limits, other λ values and other datasets were not run.</p>
+        <p>The folds come from one split and share training rows, and the doses of a fold share one control fit, so the intervals, which treat cells as independent, understate the uncertainty.</p>
+      </details>
+      <details id="d-evidence">
+        <summary>Evidence and checks</summary>
+        <h3>Checks on the extension's recorded cells</h3>
+        <p class="claim" data-claim="C17">A separately written validator passed 31 of 31 checks and rejected 12 of 12 planted corruptions.</p>
+        <p class="claim" data-claim="C18">A clean rerun matched the first run exactly in 45 of 45 rows and 40 of 40 cells.</p>
+        <p>The rerun used the same locked environment, so no claim here is labelled fresh reproduced. Each claim's evidence label and the result files it points to:</p>
+        <div class="scroll-region" role="region" aria-label="Claims with their evidence" tabindex="0">
+          <table class="claims-table" id="claims-table"></table>
+        </div>
+      </details>
+      <details id="d-sources">
+        <summary>Sources and licenses</summary>
+        <h3>Sources used by this study</h3>
+        <ul>
+          <li>Paper: McTavish, Zhong, Achermann, Karimalis, Chen, Rudin, Seltzer. Fast Sparse Decision Tree Optimization via Reference Ensembles. AAAI 2022, <a href="https://arxiv.org/abs/2112.00798">arXiv 2112.00798</a>, distributed under the arXiv non-exclusive license.</li>
+          <li>Code: <a href="https://github.com/ubc-systopia/gosdt-guesses">gosdt-guesses</a> and the <a href="https://pypi.org/project/gosdt/">gosdt package on PyPI</a>, BSD 3-Clause.</li>
+          <li>Data: COMPAS as bundled with that code, from <a href="https://github.com/propublica/compas-analysis">ProPublica's compas-analysis</a>, which carries no license file. The paper describes its datasets as publicly available without license. COMPAS holds records about real defendants, and this study uses it only as the paper's benchmark for tree search and draws no conclusion about people.</li>
+          <li>Site: built with Vite and TypeScript. Design review followed Unslop by Damir Sokolovsky (CC BY 4.0).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Fast Sparse Decision Tree Optimization via Reference Ensembles (McTavish et al., AAAI 2022); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/reference-corruption-gosdt-compas">Source and supplied research evidence</a></p></body>
+</html>

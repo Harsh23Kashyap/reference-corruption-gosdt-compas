@@ -1,0 +1,10 @@
+{"event": "start", "split_seed": 1, "fold": 0, "t": 1796173012.658526}
+{"event": "end", "split_seed": 1, "fold": 0, "returncode": 0, "seconds": 44.681, "arms": 9}
+{"event": "start", "split_seed": 1, "fold": 1, "t": 1796173057.341866}
+{"event": "end", "split_seed": 1, "fold": 1, "returncode": 0, "seconds": 122.938, "arms": 9}
+{"event": "start", "split_seed": 1, "fold": 2, "t": 1796173180.282293}
+{"event": "end", "split_seed": 1, "fold": 2, "returncode": 0, "seconds": 38.905, "arms": 9}
+{"event": "start", "split_seed": 1, "fold": 3, "t": 1796173219.188802}
+{"event": "end", "split_seed": 1, "fold": 3, "returncode": 0, "seconds": 95.312, "arms": 9}
+{"event": "start", "split_seed": 1, "fold": 4, "t": 1796173314.502932}
+{"event": "end", "split_seed": 1, "fold": 4, "returncode": 0, "seconds": 47.809, "arms": 9}

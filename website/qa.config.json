@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["gosdt-crossing-prefs"],
+  "steps": [
+    {"name": "choose fold 1", "actions": [{"click": "[data-fold='1']"}], "expect": [{"text": ["#case-title", "Fold 1"]}]},
+    {"name": "choose dose 0.02 on fold 1", "actions": [{"click": "[data-dose='0.02']"}], "expect": [{"text": ["#case-title", "Fold 1, dose 0.02"]}, {"text": ["#verdict", "rule was wrong"]}]},
+    {"name": "open the saved run line", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#case-title", "Fold 3, dose 0.02"]}, {"text": ["#verdict", "rule was right"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#motion-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 12
+}

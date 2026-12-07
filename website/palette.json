@@ -1,0 +1,184 @@
+{
+ "pairs": [
+  {
+   "name": "light: ink on paper",
+   "fg": "#22261d",
+   "bg": "#f9f9f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: ink2 on paper",
+   "fg": "#454c3d",
+   "bg": "#f9f9f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted on paper",
+   "fg": "#596050",
+   "bg": "#f9f9f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent on paper",
+   "fg": "#556731",
+   "bg": "#f9f9f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: rule on paper",
+   "fg": "#7a816f",
+   "bg": "#f9f9f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: ink on bar",
+   "fg": "#22261d",
+   "bg": "#e8eedb",
+   "kind": "text"
+  },
+  {
+   "name": "light: ink2 on bar",
+   "fg": "#454c3d",
+   "bg": "#e8eedb",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted on bar",
+   "fg": "#596050",
+   "bg": "#e8eedb",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent on bar",
+   "fg": "#556731",
+   "bg": "#e8eedb",
+   "kind": "text"
+  },
+  {
+   "name": "light: rule on bar",
+   "fg": "#7a816f",
+   "bg": "#e8eedb",
+   "kind": "ui"
+  },
+  {
+   "name": "light: paper text on accent button",
+   "fg": "#f9f9f3",
+   "bg": "#556731",
+   "kind": "text"
+  },
+  {
+   "name": "light: selected button, paper text on ink",
+   "fg": "#f9f9f3",
+   "bg": "#22261d",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent selection ring on bar",
+   "fg": "#556731",
+   "bg": "#e8eedb",
+   "kind": "ui"
+  },
+  {
+   "name": "light: tie ring and gap dot (ink) on paper",
+   "fg": "#22261d",
+   "bg": "#f9f9f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: band diamond (muted) on bar",
+   "fg": "#596050",
+   "bg": "#e8eedb",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on paper",
+   "fg": "#e6e9de",
+   "bg": "#161913",
+   "kind": "text"
+  },
+  {
+   "name": "dark: ink2 on paper",
+   "fg": "#c3c9b8",
+   "bg": "#161913",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted on paper",
+   "fg": "#a4ab97",
+   "bg": "#161913",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent on paper",
+   "fg": "#a9bf73",
+   "bg": "#161913",
+   "kind": "text"
+  },
+  {
+   "name": "dark: rule on paper",
+   "fg": "#7f8873",
+   "bg": "#161913",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on bar",
+   "fg": "#e6e9de",
+   "bg": "#20261b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: ink2 on bar",
+   "fg": "#c3c9b8",
+   "bg": "#20261b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted on bar",
+   "fg": "#a4ab97",
+   "bg": "#20261b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent on bar",
+   "fg": "#a9bf73",
+   "bg": "#20261b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: rule on bar",
+   "fg": "#7f8873",
+   "bg": "#20261b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: paper text on accent button",
+   "fg": "#161913",
+   "bg": "#a9bf73",
+   "kind": "text"
+  },
+  {
+   "name": "dark: selected button, paper text on ink",
+   "fg": "#161913",
+   "bg": "#e6e9de",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent selection ring on bar",
+   "fg": "#a9bf73",
+   "bg": "#20261b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: tie ring and gap dot (ink) on paper",
+   "fg": "#e6e9de",
+   "bg": "#161913",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: band diamond (muted) on bar",
+   "fg": "#a4ab97",
+   "bg": "#20261b",
+   "kind": "ui"
+  }
+ ]
+}

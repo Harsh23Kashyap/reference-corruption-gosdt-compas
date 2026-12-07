@@ -1,0 +1,5 @@
+# Bibliographic and license numbers shown on the site, not results (source: SOURCES.md, THIRD_PARTY_NOTICES.md):
+# the paper's year, its arXiv identifier and the version of the CC BY license.
+2022
+2112.00798
+4.0

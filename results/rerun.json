@@ -1,0 +1,96 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv from environment/uv.lock, no rebuild); python -B with PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX and XDG_CACHE_HOME set to new empty directories under results/rerun/scratch, PYTHONNOUSERSITE=1, PATH=/usr/bin:/bin; seal checked before the run",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 0",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 1",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 2",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 3",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 4"
+ ],
+ "run_record": "results/rerun/run.json",
+ "started": "2026-12-02T06:26:52+0530",
+ "finished": "2026-12-02T06:32:42+0530",
+ "python_version": "3.12.13",
+ "packages": "gosdt==1.0.4 scikit-learn==1.5.2 numpy==2.1.3 pandas==2.2.3 scipy==1.18.1",
+ "bytecode_files_written": 0,
+ "cache_files_written": 0,
+ "fold_returncodes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "rows_compared": 45,
+ "cells_compared": 40,
+ "compared": [
+  "rows[*].train_errors",
+  "rows[*].leaves",
+  "rows[*].depth",
+  "cells[*].side",
+  "cells[*].result",
+  "row membership"
+ ],
+ "also_compared_outside_the_rule": [
+  "rows[*].status",
+  "rows[*].n_train",
+  "rows[*].n_test",
+  "rows[*].n_binary_features",
+  "rows[*].train_acc",
+  "rows[*].test_acc",
+  "rows[*].objective",
+  "rows[*].ref_train_error",
+  "rows[*].root_guess_bound",
+  "rows[*].objective_gap",
+  "rows[*].theorem43_bound",
+  "rows[*].bound_holds"
+ ],
+ "excluded_fields": [
+  "rows[*].solver_seconds",
+  "rows[*].wall_seconds"
+ ],
+ "tolerances": {
+  "train_errors": "exact",
+  "leaves": "exact",
+  "depth": "exact",
+  "classification": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "differences_outside_the_rule": [],
+ "rerun_structural_checks_failed": [],
+ "primary_first": {
+  "tie_below": [
+   15,
+   15
+  ],
+  "gap_above": [
+   21,
+   23
+  ],
+  "outcome": {
+   "A_root_rule_holds": true,
+   "B_early_gaps": false,
+   "C_late_or_absent_gaps": false,
+   "inconclusive": false
+  }
+ },
+ "primary_rerun": {
+  "tie_below": [
+   15,
+   15
+  ],
+  "gap_above": [
+   21,
+   23
+  ],
+  "outcome": {
+   "A_root_rule_holds": true,
+   "B_early_gaps": false,
+   "C_late_or_absent_gaps": false,
+   "inconclusive": false
+  }
+ }
+}

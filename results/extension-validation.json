@@ -1,0 +1,368 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/evaluation/arms.jsonl": "671255ca0ced9a13322117d874445362d8ad22528eff2c26006cc845565af4ae",
+  "results/evaluation/progress.jsonl": "613fdc5e45b2cef1c1e7dd40dc13a4afa66de8358f96fdab52da3d81b20dd637",
+  "results/evaluation/receipt-s1-f0.json.gz": "e3e16e7d3f394e9094c62446b762280d47f3c5902433c4f0b0f0bee9f689cc25",
+  "results/evaluation/receipt-s1-f1.json.gz": "2ce8298052d367105750c9db2dde37ba44a50ee5ee4ad7c9a55baa1a98142348",
+  "results/evaluation/receipt-s1-f2.json.gz": "bc4dadc396077663f856cdf4a0bdb64fce759a8d47afcba303144f20f463cf35",
+  "results/evaluation/receipt-s1-f3.json.gz": "3a8aaf900ad7195832f402c2557b017b67e6a0a98a6e03d38c3884bd8c0e64f3",
+  "results/evaluation/receipt-s1-f4.json.gz": "c975301be4c2cfb77fdbaef2ce60caf027575c501321dbc3d7dedf2a9f79691a",
+  "results/primary.json": "afd5e693404511c5e48ab5390e70e97e588faf403a592df6a6c02afa36d60440",
+  "results/freeze.json": "38efb875b1b145403b6c0711188d1e357c93ff84c41fb8ba8f2097bbf09b7058",
+  "PROTOCOL.md": "1ab929fea3f346bd002ce9c8bf3c1f490c56306ab07880e9711f6bcfef931ef8"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count",
+   "ok": true,
+   "detail": "45 rows, protocol expects 5 folds x (1 control + 8 doses) = 45"
+  },
+  {
+   "name": "membership: every fold has one control and the 8 protocol doses, no extras or duplicates",
+   "ok": true,
+   "detail": "45 distinct (fold, arm, dose) keys of 45"
+  },
+  {
+   "name": "order: fold-major, control first, doses ascending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split seed is 1 in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipts: 5 of 5 folds exited 0, no timeout, command names the fold",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arms.jsonl equals the receipt stdout rows, same order",
+   "ok": true,
+   "detail": "45 receipt rows against 45 arms rows"
+  },
+  {
+   "name": "progress.jsonl: one end event per fold, return code 0, arm count matches",
+   "ok": true,
+   "detail": "{\"0\": 9, \"1\": 9, \"2\": 9, \"3\": 9, \"4\": 9}"
+  },
+  {
+   "name": "splits: each fold has one N, N + test = 6907, N in {5525, 5526}, test folds cover 6907 rows once",
+   "ok": true,
+   "detail": "test rows total 6907"
+  },
+  {
+   "name": "objective = errors / N + 0.001 x leaves in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "train accuracy = 1 - errors / N in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "test accuracy is a whole count over the test fold",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leaves >= 1, 0 <= depth <= 5, leaves <= 2^depth",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "status is CONVERGED or NON_CONVERGENCE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "objective_gap = guessed objective - control objective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "root_guess_bound = reference error + 0.001",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reference error is a whole count over N",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bound_holds agrees with objective <= theorem43_bound",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Theorem 4.3 bound = reference error + (m control errors) / N + 0.001 x control leaves, 0 <= m <= control errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nested corruption: reference errors rise by round(p x correct count) and never fall",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "counts: below, band and above cells and their ties and gaps",
+   "ok": true,
+   "detail": "recomputed {\"below\": 15, \"below_tie\": 15, \"below_gap\": 0, \"band\": 2, \"above\": 23, \"above_gap\": 21, \"above_tie\": 2}"
+  },
+  {
+   "name": "primary endpoint: tie rate among below cells and Clopper-Pearson 95 percent interval",
+   "ok": true,
+   "detail": "15 of 15 = 1.0000, interval 0.7820 to 1.0000"
+  },
+  {
+   "name": "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+   "ok": true,
+   "detail": "21 of 23 = 0.9130, interval 0.7196 to 0.9893"
+  },
+  {
+   "name": "precision floor and numerical target",
+   "ok": true,
+   "detail": "floor met True, target met True"
+  },
+  {
+   "name": "outcome flags A, B, C and inconclusive",
+   "ok": true,
+   "detail": "{\"A_root_rule_holds\": true, \"B_early_gaps\": false, \"C_late_or_absent_gaps\": false, \"inconclusive\": false}"
+  },
+  {
+   "name": "dose-0 paper ordering: tied folds, discordant folds, mean train and test accuracy",
+   "ok": true,
+   "detail": "5 of 5 tied, train 0.6890, test 0.6745"
+  },
+  {
+   "name": "Theorem 4.3 violations",
+   "ok": true,
+   "detail": "0 violations in 40 cells"
+  },
+  {
+   "name": "non-converged fits",
+   "ok": true,
+   "detail": "3 non-converged fits"
+  },
+  {
+   "name": "per-fold counts and control objectives",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cell rows: side, result, delta R and reference errors for all 40 cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arms, cells and folds used",
+   "ok": true,
+   "detail": "45 arms, 40 cells"
+  },
+  {
+   "name": "seal: sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "7 of 7 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two dosed rows in fold 2 (arms.jsonl only)",
+   "rejected": true,
+   "failed_checks": [
+    "order: fold-major, control first, doses ascending",
+    "arms.jsonl equals the receipt stdout rows, same order"
+   ]
+  },
+  {
+   "name": "reorder: swap two dosed rows in fold 2 and rewrite the receipts to match",
+   "rejected": true,
+   "failed_checks": [
+    "order: fold-major, control first, doses ascending"
+   ]
+  },
+  {
+   "name": "score change: fold 3 dose 0.05 training errors +1, other fields untouched",
+   "rejected": true,
+   "failed_checks": [
+    "arms.jsonl equals the receipt stdout rows, same order",
+    "objective = errors / N + 0.001 x leaves in every row",
+    "train accuracy = 1 - errors / N in every row",
+    "cell rows: side, result, delta R and reference errors for all 40 cells"
+   ]
+  },
+  {
+   "name": "score change: fold 0 dose 0.03 set to control leaves and control errors + 3 with every derived field and the receipts rewritten (a gap becomes a tie)",
+   "rejected": true,
+   "failed_checks": [
+    "counts: below, band and above cells and their ties and gaps",
+    "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+    "precision floor and numerical target",
+    "outcome flags A, B, C and inconclusive",
+    "per-fold counts and control objectives",
+    "cell rows: side, result, delta R and reference errors for all 40 cells"
+   ]
+  },
+  {
+   "name": "membership change: drop the fold 3 dose 0.05 cell and rewrite the receipts",
+   "rejected": true,
+   "failed_checks": [
+    "row count",
+    "membership: every fold has one control and the 8 protocol doses, no extras or duplicates",
+    "order: fold-major, control first, doses ascending",
+    "progress.jsonl: one end event per fold, return code 0, arm count matches",
+    "counts: below, band and above cells and their ties and gaps",
+    "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+    "per-fold counts and control objectives",
+    "cell rows: side, result, delta R and reference errors for all 40 cells",
+    "arms, cells and folds used"
+   ]
+  },
+  {
+   "name": "membership change: relabel the fold 4 dose 0.1 row as fold 3",
+   "rejected": true,
+   "failed_checks": [
+    "membership: every fold has one control and the 8 protocol doses, no extras or duplicates",
+    "order: fold-major, control first, doses ascending",
+    "arms.jsonl equals the receipt stdout rows, same order",
+    "progress.jsonl: one end event per fold, return code 0, arm count matches",
+    "splits: each fold has one N, N + test = 6907, N in {5525, 5526}, test folds cover 6907 rows once",
+    "objective_gap = guessed objective - control objective",
+    "Theorem 4.3 bound = reference error + (m control errors) / N + 0.001 x control leaves, 0 <= m <= control errors",
+    "nested corruption: reference errors rise by round(p x correct count) and never fall",
+    "counts: below, band and above cells and their ties and gaps",
+    "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+    "per-fold counts and control objectives",
+    "cell rows: side, result, delta R and reference errors for all 40 cells",
+    "arms, cells and folds used"
+   ]
+  },
+  {
+   "name": "membership change: move one row from the fold 2 training set to its test set",
+   "rejected": true,
+   "failed_checks": [
+    "arms.jsonl equals the receipt stdout rows, same order",
+    "splits: each fold has one N, N + test = 6907, N in {5525, 5526}, test folds cover 6907 rows once",
+    "objective = errors / N + 0.001 x leaves in every row",
+    "train accuracy = 1 - errors / N in every row",
+    "test accuracy is a whole count over the test fold",
+    "reference error is a whole count over N",
+    "Theorem 4.3 bound = reference error + (m control errors) / N + 0.001 x control leaves, 0 <= m <= control errors",
+    "nested corruption: reference errors rise by round(p x correct count) and never fall",
+    "counts: below, band and above cells and their ties and gaps",
+    "primary endpoint: tie rate among below cells and Clopper-Pearson 95 percent interval",
+    "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+    "precision floor and numerical target",
+    "outcome flags A, B, C and inconclusive",
+    "per-fold counts and control objectives",
+    "cell rows: side, result, delta R and reference errors for all 40 cells"
+   ]
+  },
+  {
+   "name": "label flip: bound_holds on fold 0 dose 0.3",
+   "rejected": true,
+   "failed_checks": [
+    "arms.jsonl equals the receipt stdout rows, same order",
+    "bound_holds agrees with objective <= theorem43_bound"
+   ]
+  },
+  {
+   "name": "label flip: fold 2 control labelled th+lb",
+   "rejected": true,
+   "failed_checks": [
+    "membership: every fold has one control and the 8 protocol doses, no extras or duplicates",
+    "order: fold-major, control first, doses ascending",
+    "arms.jsonl equals the receipt stdout rows, same order",
+    "counts: below, band and above cells and their ties and gaps",
+    "primary endpoint: tie rate among below cells and Clopper-Pearson 95 percent interval",
+    "primary endpoint: gap rate among above cells and Clopper-Pearson 95 percent interval",
+    "precision floor and numerical target",
+    "outcome flags A, B, C and inconclusive",
+    "dose-0 paper ordering: tied folds, discordant folds, mean train and test accuracy",
+    "per-fold counts and control objectives",
+    "cell rows: side, result, delta R and reference errors for all 40 cells",
+    "arms, cells and folds used"
+   ]
+  },
+  {
+   "name": "label flip: outcome C set true in primary.json",
+   "rejected": true,
+   "failed_checks": [
+    "outcome flags A, B, C and inconclusive"
+   ]
+  },
+  {
+   "name": "label flip: fold 1 dose 0.02 cell result tie to gap in primary.json",
+   "rejected": true,
+   "failed_checks": [
+    "cell rows: side, result, delta R and reference errors for all 40 cells"
+   ]
+  },
+  {
+   "name": "hash change: one sealed-file digest altered in the freeze record",
+   "rejected": true,
+   "failed_checks": [
+    "seal: sealed files match results/freeze.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "tie_rate_below": {
+    "k": 15,
+    "n": 15,
+    "rate": 1.0,
+    "ci95": [
+     0.7819806390894659,
+     1.0
+    ]
+   },
+   "gap_rate_above": {
+    "k": 21,
+    "n": 23,
+    "rate": 0.9130434782608695,
+    "ci95": [
+     0.7196206640905889,
+     0.989290033962124
+    ]
+   }
+  },
+  "counts": {
+   "below": 15,
+   "below_tie": 15,
+   "below_gap": 0,
+   "band": 2,
+   "above": 23,
+   "above_gap": 21,
+   "above_tie": 2,
+   "better_than_control": 0
+  },
+  "outcome": {
+   "A_root_rule_holds": true,
+   "B_early_gaps": false,
+   "C_late_or_absent_gaps": false,
+   "inconclusive": false
+  },
+  "dose0_paper_ordering": {
+   "tied_folds": 5,
+   "folds": 5,
+   "reproduced": true,
+   "discordant_folds": 0,
+   "train_acc_mean": 0.6890475465221586,
+   "test_acc_mean": 0.6745379457198217
+  },
+  "theorem43_violations": 0,
+  "non_converged_fits": 3
+ },
+ "not_checked": [
+  "Theorem 4.3 bound from raw labels: per-row predictions are not stored (PROTOCOL.md, Validation scope)",
+  "primary.json counts.below_control: not defined in PROTOCOL.md; recomputed cells with Delta R < -0.001 are reported as counts.better_than_control",
+  "solver and wall seconds: timings, not compared"
+ ]
+}

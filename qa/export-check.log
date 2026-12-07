@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/run-line-fold3-dose0.02.json"
+exit 0
+export check PASS: fold 3 dose 0.02, 3 claim ids
+

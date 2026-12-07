@@ -1,0 +1,34 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/runner.py evaluate",
+ "started": "2026-12-02T04:51:22+0530",
+ "runner_started": "2026-12-02T04:53:42+0530",
+ "finished": "2026-12-02T05:03:18+0530",
+ "exit_code": 0,
+ "failure_kept": false,
+ "fold_returncodes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "arms": 45,
+ "receipts": 5,
+ "evidence": "actual local execution",
+ "non_converged_fits": 3,
+ "analysis_command": "./environment/.venv/bin/python ./scripts/primary.py",
+ "runner_record": "results/extension-run.runner.json",
+ "outputs": [
+  "results/evaluation/arms.jsonl",
+  "results/evaluation/progress.jsonl",
+  "results/evaluation/receipt-s1-f0.json.gz",
+  "results/evaluation/receipt-s1-f1.json.gz",
+  "results/evaluation/receipt-s1-f2.json.gz",
+  "results/evaluation/receipt-s1-f3.json.gz",
+  "results/evaluation/receipt-s1-f4.json.gz",
+  "results/primary.json",
+  "results/extension-run.log",
+  "results/extension-run.runner.json"
+ ]
+}

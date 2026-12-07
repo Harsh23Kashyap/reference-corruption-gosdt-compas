@@ -1,0 +1,34 @@
+{
+ "started": "2026-12-02T06:26:52+0530",
+ "python": "./environment/.venv/bin/python",
+ "flags": [
+  "-B"
+ ],
+ "env": {
+  "PATH": "/usr/bin:/bin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPYCACHEPREFIX": "./results/rerun/scratch/pycache",
+  "PYTHONNOUSERSITE": "1",
+  "XDG_CACHE_HOME": "./results/rerun/scratch/xdg-cache"
+ },
+ "python_version": "3.12.13",
+ "packages": "gosdt==1.0.4 scikit-learn==1.5.2 numpy==2.1.3 pandas==2.2.3 scipy==1.18.1",
+ "fold_returncodes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "commands": [
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 0",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 1",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 2",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 3",
+  "./environment/.venv/bin/python -B ./scripts/fit_fold.py --split-seed 1 --fold 4"
+ ],
+ "finished": "2026-12-02T06:32:42+0530",
+ "arms": 45,
+ "bytecode_files_written": 0,
+ "cache_files_written": 0
+}

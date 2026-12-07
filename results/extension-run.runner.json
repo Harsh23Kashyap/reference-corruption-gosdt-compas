@@ -1,0 +1,17 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "failure_kept": false,
+ "fold_returncodes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "arms": 45,
+ "outputs": [
+  "results/evaluation/arms.jsonl",
+  "results/evaluation/progress.jsonl"
+ ]
+}

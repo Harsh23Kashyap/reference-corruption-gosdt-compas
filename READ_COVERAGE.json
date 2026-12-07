@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "title": "Fast Sparse Decision Tree Optimization via Reference Ensembles",
+    "version": "arXiv 2112.00798v7",
+    "url": "https://arxiv.org/abs/2112.00798",
+    "pdf_sha256": "605787948e9c612b9126c25bddc322e6d0c34d76b6cd09f8aa62cdb2bed02c42"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Notation and Objectives",
+    "4 Methodology (4.1 Guessing Thresholds via Column Elimination, 4.2 Guessing Depth, 4.3 Guessing Tighter Lower Bounds, Theorems 4.1 to 4.3, Corollary 4.3.1)",
+    "5 Experiments (5.1, 5.2, 5.3 When Guesses Are Wrong, 5.4 Trees)",
+    "6 Conclusion and Code Availability",
+    "Appendix A.5 Proof of Corollary 4.3.1 (end, page 17)",
+    "Appendix B Experimental Details (B.1 to B.4, Table 2)",
+    "Appendix C setup and Table 3 (page 19)",
+    "Appendix C.3 and C.4 Tables 4 to 7 (pages 22 and 23)",
+    "Appendix D When Guesses are Wrong (page 24)"
+  ],
+  "pages_total": 34,
+  "pages_read": 14,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24
+  ],
+  "pages_skimmed": 20,
+  "pages_skimmed_list": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    21,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "figures_total": 24,
+  "figures_inspected": [
+    "Figure 1 (page 6, image at 80 dpi)",
+    "Figure 5 (page 8, image at 80 dpi)",
+    "Figure 6 (page 8, image at 80 dpi)",
+    "Figure 7 (page 8, image at 80 dpi and text)",
+    "Table 1 (page 6, image and text)",
+    "Table 2 (page 18, text)",
+    "Table 3 (page 19, text)",
+    "Table 4 (page 22, text)",
+    "Table 6 (page 23, text)"
+  ],
+  "code": {
+    "repo": "https://github.com/ubc-systopia/gosdt-guesses",
+    "commit": "b9116d0557613dc42ff1fcefcf0bc0be91db1620",
+    "license": "BSD-3-Clause",
+    "files_read": [
+      {
+        "path": "README.md",
+        "lines": 171
+      },
+      {
+        "path": "examples/compas.py",
+        "lines": 66
+      },
+      {
+        "path": "src/gosdt/_threshold_guessing.py",
+        "lines": 150
+      },
+      {
+        "path": "src/gosdt/_classifier.py",
+        "lines": 151
+      },
+      {
+        "path": "datasets/README.md",
+        "lines": 11
+      },
+      {
+        "path": "LICENSE",
+        "lines": 5
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "src/gosdt/*.cpp and C++ headers",
+      "reason": "the search runs inside the prebuilt wheel; only the Python path that sets its inputs was read"
+    },
+    {
+      "path": "src/gosdt/_binarizer.py",
+      "reason": "not on the threshold-guessing path used for COMPAS"
+    },
+    {
+      "path": "src/gosdt/_tree.py",
+      "reason": "prediction helper, not read at this depth"
+    },
+    {
+      "path": "examples/iris.py, examples/debug.py, examples/tutorial.ipynb",
+      "reason": "not on the reproduced path"
+    },
+    {
+      "path": "DL8.5, CART, batree and OCT baselines",
+      "reason": "not part of the reproduced GOSDT result"
+    },
+    {
+      "path": "FICO, Netherlands and Broward results",
+      "reason": "not part of the reproduced COMPAS result"
+    }
+  ],
+  "open_questions": [
+    "Does the package's depth_budget equal the paper's depth limit? The wrapper passes depth_budget + 1 to the C++ search and documents a root-only tree as depth 0; Figure 7a (depth limit 3) has three levels of splits, which suggests depth_budget = 3, to be confirmed on a run.",
+    "Is the \u00b1 in Tables 4 and 6 a standard deviation across the 5 folds? The captions do not say; the main text says plots show medians with first and third quartiles.",
+    "Which fold split and random seed did the paper use? The paper says 5-fold cross validation; the seed is not stated on the pages read and may be in the unopened tree-benchmark harness.",
+    "examples/compas.py computes warm_labels but calls fit without y_ref, so it does not use lower-bound guessing; the README example passes y_ref. The reproduction must pass y_ref to match gosdt+th+lb.",
+    "Figure 1 draws the GBDT line from 100 depth-3 trees, while guessing on COMPAS uses 20 depth-3 trees; both reference models need to be trained.",
+    "Package gosdt 1.0.4 (2025) is newer than the 2022 code the paper ran; numbers may differ for version reasons."
+  ]
+}
